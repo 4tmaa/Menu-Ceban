@@ -3,19 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Nasi Ayam Ceban</title>
+    <title>Pesan Nasi Ayam Ceban</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         :root {
             --primary: #d32f2f;
-            --dark: #222;
-            --light: #f4f4f4;
+            --dark: #1a1a1a;
+            --light: #f5f5f5;
             --white: #fff;
             --accent: #ffc107;
+            --border: #e0e0e0;
         }
 
         body {
-            font-family: 'Segoe UI', sans-serif;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--light);
             margin: 0; padding: 0;
             color: var(--dark);
@@ -27,173 +28,160 @@
             padding: 20px;
         }
 
+        /* HEADER & INFO PELANGGAN */
         header {
             background: var(--dark);
             color: white;
             padding: 20px;
-            text-align: center;
-            border-radius: 8px;
-            margin-bottom: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
         }
         
-        h1 { margin: 0; font-size: 1.8rem; text-transform: uppercase; }
-        h2 { margin: 5px 0 0; font-size: 1rem; color: var(--accent); font-weight: normal; }
+        h1 { margin: 0; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 1px; text-align: center; }
+        
+        .customer-form {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            box-sizing: border-box; /* Fix padding width issue */
+        }
 
         /* KARTU MENU */
         .section-title {
-            border-bottom: 3px solid var(--primary);
-            padding-bottom: 5px;
+            border-left: 5px solid var(--primary);
+            padding-left: 10px;
             margin: 30px 0 15px;
-            color: var(--primary);
-            text-transform: uppercase;
+            color: var(--dark);
+            font-size: 1.4rem;
+            font-weight: bold;
         }
 
         .menu-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 15px;
+            gap: 20px;
         }
 
         .menu-card {
             background: white;
-            border: 1px solid #ddd;
-            border-radius: 8px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
             padding: 15px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            transition: transform 0.2s;
         }
 
-        .menu-name {
-            font-weight: bold;
-            font-size: 1.1rem;
-            color: var(--dark);
-            border-bottom: 1px solid #eee;
-            padding-bottom: 8px;
-            margin-bottom: 5px;
-        }
+        .menu-card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
 
-        /* Form Controls inside Card */
-        .form-group {
+        .menu-header {
             display: flex;
-            flex-direction: column;
-            gap: 4px;
-            margin-bottom: 5px;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 10px;
         }
 
-        .form-label {
-            font-size: 0.85rem;
-            color: #666;
-            font-weight: 600;
-        }
+        .menu-name { font-weight: bold; font-size: 1.1rem; color: var(--primary); }
+        .menu-price { font-weight: bold; background: #eee; padding: 2px 8px; border-radius: 4px; font-size: 0.9rem; }
+
+        .form-group { margin-bottom: 10px; }
+        .form-label { font-size: 0.85rem; color: #666; font-weight: 600; display: block; margin-bottom: 3px; }
 
         select, input[type="number"] {
-            padding: 6px;
+            padding: 8px;
             border: 1px solid #ccc;
             border-radius: 4px;
             width: 100%;
+            font-size: 0.95rem;
             box-sizing: border-box;
         }
 
-        /* Radio Button Group (Telur vs Biasa) */
-        .radio-group {
-            display: flex;
-            gap: 10px;
-            background: #eee;
-            padding: 8px;
-            border-radius: 4px;
-        }
-        .radio-group label {
-            font-size: 0.9rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
+        .radio-group { display: flex; gap: 10px; background: #f9f9f9; padding: 8px; border-radius: 4px; border: 1px solid #eee; }
+        .radio-group label { font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; gap: 4px; }
 
-        /* Checkbox Extra Bumbu */
         .checkbox-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.9rem;
-            cursor: pointer;
-            margin-top: 5px;
-            background: #fff3e0; /* Highlight dikit */
-            padding: 5px;
-            border-radius: 4px;
+            display: flex; align-items: center; justify-content: space-between;
+            background: #fff3e0; padding: 8px; border-radius: 4px; border: 1px solid #ffcc80;
+            font-size: 0.9rem; cursor: pointer; margin-top: 5px;
         }
+        .price-tag-small { font-weight: bold; color: #e65100; }
 
-        /* Bagian Opsi Telur (Hidden by default) */
-        .egg-options {
-            display: none; /* Disembunyikan kalau pilih Biasa */
-            background: #fff8e1;
-            padding: 8px;
-            border-radius: 4px;
-            margin-top: -5px;
-            border: 1px dashed #ffb300;
-        }
+        .egg-options { display: none; background: #fff8e1; padding: 8px; border-radius: 4px; margin-top: 5px; border: 1px dashed #ffb300; }
 
         .btn-add {
-            background: var(--dark);
-            color: white;
-            border: none;
-            padding: 10px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            margin-top: auto; /* Push to bottom */
+            background: var(--dark); color: white; border: none; padding: 12px; border-radius: 6px;
+            cursor: pointer; font-weight: bold; margin-top: 15px; width: 100%; font-size: 1rem;
+            transition: background 0.2s;
         }
         .btn-add:hover { background: #444; }
 
-        /* KERANJANG & STRUK */
+        /* KERANJANG */
         .cart-section {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 30px;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            background: white; padding: 25px; border-radius: 12px; margin-top: 40px; margin-bottom: 50px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1); border: 1px solid var(--border);
         }
 
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th { text-align: left; background: #eee; padding: 8px; }
-        td { border-bottom: 1px solid #eee; padding: 8px; vertical-align: top; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th { text-align: left; background: var(--dark); color: white; padding: 12px; }
+        td { border-bottom: 1px solid #eee; padding: 12px; vertical-align: top; }
         
-        .detail-text { font-size: 0.85rem; color: #555; display: block; margin-top: 2px; }
-        
-        .btn-hapus { background: #e57373; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; }
-        .btn-konfirmasi { background: var(--primary); color: white; border: none; padding: 15px; width: 100%; font-size: 1.1rem; font-weight: bold; border-radius: 8px; margin-top: 20px; cursor: pointer; }
+        .detail-text { font-size: 0.85rem; color: #666; display: block; margin-top: 2px; font-style: italic; }
+        .total-row td { border-top: 2px solid var(--dark); font-weight: bold; font-size: 1.2rem; background: #f9f9f9; }
+
+        .btn-hapus { background: #e57373; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+        .btn-konfirmasi {
+            background: var(--primary); color: white; border: none; padding: 18px; width: 100%;
+            font-size: 1.2rem; font-weight: bold; border-radius: 8px; margin-top: 20px; cursor: pointer;
+            box-shadow: 0 4px 6px rgba(211, 47, 47, 0.3);
+        }
         .btn-konfirmasi:hover { background: #b71c1c; }
 
-        /* MODAL */
+        /* MODAL & STRUK */
         .modal {
-            display: none;
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center;
         }
         .modal-content {
-            background: white; padding: 20px; border-radius: 8px;
-            width: 90%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+            background: white; padding: 20px; border-radius: 8px; width: 95%; max-width: 450px;
+            max-height: 95vh; overflow-y: auto;
         }
 
-        /* DESAIN STRUK JPG */
         #receipt-area {
-            font-family: 'Courier New', monospace;
-            padding: 20px;
-            border: 1px dashed #aaa;
-            background: #fff;
-            color: #000;
+            font-family: 'Courier New', monospace; padding: 20px; background: #fff;
+            color: #000; border: 1px solid #ddd;
         }
-        .receipt-item { margin-bottom: 10px; border-bottom: 1px dotted #ccc; padding-bottom: 5px; }
-        .receipt-item b { font-size: 1rem; }
-        .receipt-item p { margin: 2px 0 0 15px; font-size: 0.8rem; line-height: 1.2; }
+        .struk-header { text-align: center; border-bottom: 2px dashed #000; padding-bottom: 10px; margin-bottom: 10px; }
+        .struk-info { font-size: 0.85rem; margin-bottom: 10px; border-bottom: 2px dashed #000; padding-bottom: 10px; }
+        .struk-info div { display: flex; justify-content: space-between; margin-bottom: 2px; }
+        .struk-item { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; }
+        .struk-detail { font-size: 0.75rem; color: #444; margin-left: 10px; display: block; }
+        .struk-total { border-top: 2px dashed #000; margin-top: 10px; padding-top: 10px; display: flex; justify-content: space-between; font-weight: bold; font-size: 1.1rem; }
 
         .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
-        .btn-dl { flex: 1; padding: 12px; background: #43a047; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        .btn-dl { flex: 1; padding: 12px; background: #2e7d32; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
         .btn-back { flex: 1; padding: 12px; background: #757575; color: white; border: none; border-radius: 4px; cursor: pointer; }
     </style>
 </head>
@@ -202,96 +190,156 @@
 <div class="container">
     <header>
         <h1>Nasi Ayam Ceban</h1>
-        <h2>Aplikasi Pencatat Pesanan</h2>
+        <h3>Langganan Anak IOT</h3>
+        
+        <div class="customer-form">
+            <div class="input-group">
+                <label>Nama Pemesan:</label>
+                <input type="text" id="cust_name" placeholder="Cth: Atma">
+            </div>
+            <div class="input-group">
+                <label>Cabang:</label>
+                <select id="cust_branch">
+                    <option value="CondongCatur">CondongCatur</option>
+                    <option value="Gejayan">Gejayan</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Jenis Pesanan:</label>
+                <select id="cust_type">
+                    <option value="Makan Ditempat">Makan Ditempat (Dine In)</option>
+                    <option value="Bungkus">Bungkus (Take Away)</option>
+                </select>
+            </div>
+        </div>
     </header>
 
     <h3 class="section-title">Menu Utama (Ayam)</h3>
-    <div class="menu-grid" id="main-menu-grid">
-        </div>
+    <div class="menu-grid" id="main-menu-grid"></div>
 
     <h3 class="section-title">Minuman</h3>
-    <div class="menu-grid" id="drink-menu-grid">
-        </div>
+    <div class="menu-grid" id="drink-menu-grid"></div>
 
     <h3 class="section-title">Extra</h3>
-    <div class="menu-grid" id="extra-menu-grid">
-        </div>
+    <div class="menu-grid" id="extra-menu-grid"></div>
 
     <div class="cart-section">
-        <h3>Daftar Pesanan Sementara</h3>
+        <h3 style="margin-top:0;">Daftar Pesanan Sementara</h3>
         <table id="cart-table">
             <thead>
                 <tr>
-                    <th width="10%">Qty</th>
-                    <th width="80%">Item & Detail</th>
-                    <th width="10%">Aksi</th>
+                    <th width="50%">Item & Detail</th>
+                    <th width="15%">Jml</th>
+                    <th width="25%">Harga</th>
+                    <th width="10%">Hapus</th>
                 </tr>
             </thead>
             <tbody>
-                <tr><td colspan="3" style="text-align:center;">Belum ada item</td></tr>
+                <tr><td colspan="4" style="text-align:center; padding:20px;">Belum ada pesanan</td></tr>
             </tbody>
+            <tfoot id="cart-footer" style="display:none;">
+                <tr class="total-row">
+                    <td colspan="2" style="text-align:right;">TOTAL:</td>
+                    <td id="grand-total" colspan="2">Rp 0</td>
+                </tr>
+            </tfoot>
         </table>
-        <button class="btn-konfirmasi" onclick="openModal()">Konfirmasi & Export</button>
+        <button class="btn-konfirmasi" onclick="openModal()">Konfirmasi & Export Struk</button>
     </div>
 </div>
 
 <div class="modal" id="modal-export">
     <div class="modal-content">
-        <h3 style="text-align:center;">Preview Struk</h3>
+        <h3 style="text-align:center; margin-top:0;">Preview Struk</h3>
         
         <div id="receipt-area">
-            <div style="text-align:center; border-bottom:2px dashed #000; padding-bottom:10px; margin-bottom:10px;">
-                <h2 style="margin:0; font-size:1.2rem; color:#000;">NASI AYAM CEBAN</h2>
-                <small id="tgl-struk"></small>
+            <div class="struk-header">
+                <h2 style="margin:0; font-size:1.4rem;">NASI AYAM CEBAN</h2>
+                <h2 style="margin:0; font-size:1rem;">BIAR GAMPANG NGELIST</h2>
             </div>
-            <div id="struk-items"></div>
-            <div style="text-align:center; border-top:2px dashed #000; padding-top:10px; margin-top:15px;">
-                <p>Terima Kasih!</p>
+            
+            <div class="struk-info">
+                <div><span>Tgl:</span> <span id="struk-tgl"></span></div>
+                <div><span>Nama:</span> <span id="struk-nama" style="font-weight:bold;"></span></div>
+                <div><span>Cabang:</span> <span id="struk-cabang"></span></div>
+                <div><span>Tipe:</span> <span id="struk-tipe"></span></div>
+            </div>
+
+            <div id="struk-items">
+                </div>
+
+            <div class="struk-total">
+                <span>TOTAL BAYAR</span>
+                <span id="struk-grand-total">Rp 0</span>
+            </div>
+            
+            <div style="text-align:center; margin-top:15px; font-size:0.8rem;">
+                <p>KABARIN KALAU SUDAH JADI YA KAK HEHEE</p>
             </div>
         </div>
 
         <div class="modal-actions">
-            <button class="btn-back" onclick="closeModal()">Kembali</button>
-            <button class="btn-dl" onclick="downloadJPG()">Simpan JPG</button>
+            <button class="btn-back" onclick="closeModal()">Edit Pesanan</button>
+            <button class="btn-dl" onclick="downloadJPG()">Simpan Gambar</button>
         </div>
     </div>
 </div>
 
 <script>
-    // DATA MENU
+    // --- DATABASE HARGA & MENU ---
     const mainMenus = [
         "Rica Kemangi", "Chili Padi", "Salted Egg", "BBQ", 
         "Sambal Matah", "Carbonara", "Spicy Mayo", "Blackpepper", 
         "Nashville", "Saus Padang", "Yangnyeom", "Ori"
     ];
-    const drinks = ["Teh", "Air Putih", "Air Es", "Milo", "Teh Tarik", "Nutrisari", "Lemon Tea"];
-    const extras = ["Ayam 50gr", "Ayam 50gr + Bumbu", "Telur", "Extra Bumbu", "Nasi", "Kerupuk", "Jukut Goreng"];
+
+    const drinks = [
+        {name: "Teh", price: 3000},
+        {name: "Air Putih", price: 1000},
+        {name: "Air Es", price: 1500},
+        {name: "Milo", price: 5000},
+        {name: "Teh Tarik", price: 5000},
+        {name: "Nutrisari", price: 5000},
+        {name: "Lemon Tea", price: 5000}
+    ];
+
+    const extras = [
+        {name: "Ayam 50gr", price: 5000},
+        {name: "Ayam 50gr + Bumbu", price: 7000},
+        {name: "Telur", price: 5000},
+        {name: "Extra Bumbu", price: 2000},
+        {name: "Nasi", price: 5000},
+        {name: "Kerupuk", price: 1000},
+        {name: "Jukut Goreng", price: 5000}
+    ];
+
+    // Helper Format Rupiah
+    const formatRp = (num) => "Rp " + num.toLocaleString('id-ID');
 
     let cart = [];
 
-    // FUNGSI RENDER MENU AYAM (KOMPLEKS)
+    // --- RENDER MENU AYAM ---
     function renderMainMenus() {
         const container = document.getElementById('main-menu-grid');
-        
         mainMenus.forEach(item => {
-            // Buat ID aman (hilangkan spasi)
             const id = item.replace(/\s+/g, '');
-
             const card = document.createElement('div');
             card.className = 'menu-card';
-            
             card.innerHTML = `
-                <div class="menu-name">${item}</div>
+                <div class="menu-header">
+                    <span class="menu-name">${item}</span>
+                    <span class="menu-price" id="display_price_${id}">Rp 10.000</span>
+                </div>
                 
                 <div class="form-group">
                     <label class="form-label">Tipe Menu:</label>
                     <div class="radio-group">
                         <label>
-                            <input type="radio" name="type_${id}" value="Biasa" checked onchange="toggleEggSection('${id}', false)"> 
-                            Biasa
+                            <input type="radio" name="type_${id}" value="Biasa" checked onchange="updateChickenPrice('${id}')"> 
+                            Biasa (No Telur)
                         </label>
                         <label>
-                            <input type="radio" name="type_${id}" value="Telur" onchange="toggleEggSection('${id}', true)"> 
+                            <input type="radio" name="type_${id}" value="Telur" onchange="updateChickenPrice('${id}')"> 
                             + Telur
                         </label>
                     </div>
@@ -307,7 +355,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Pilihan Nasi:</label>
+                    <label class="form-label">Nasi:</label>
                     <select id="rice_${id}">
                         <option value="Nasi Biasa">Nasi Biasa</option>
                         <option value="Nasi Daun Jeruk">Nasi Daun Jeruk</option>
@@ -323,15 +371,17 @@
                 </div>
 
                 <label class="checkbox-group">
-                    <input type="checkbox" id="bumbu_${id}">
-                    <span>Tambah Extra Bumbu?</span>
+                    <div>
+                        <input type="checkbox" id="bumbu_${id}" onchange="updateChickenPrice('${id}')">
+                        <span>Tambah Extra Bumbu</span>
+                    </div>
+                    <span class="price-tag-small">+Rp 2.000</span>
                 </label>
 
-                <div class="form-group" style="margin-top:10px;">
-                    <label class="form-label">Jumlah:</label>
+                <div class="form-group" style="margin-top:auto;">
                     <div style="display:flex; gap:5px;">
-                        <input type="number" id="qty_${id}" value="1" min="1" style="width:60px;">
-                        <button class="btn-add" style="flex:1;" onclick="addChicken('${item}', '${id}')">TAMBAH</button>
+                        <input type="number" id="qty_${id}" value="1" min="1" style="width:70px; text-align:center;">
+                        <button class="btn-add" onclick="addChicken('${item}', '${id}')">TAMBAH</button>
                     </div>
                 </div>
             `;
@@ -339,19 +389,22 @@
         });
     }
 
-    // FUNGSI RENDER SIMPLE (MINUM & EXTRA)
-    function renderSimpleMenus(list, containerId, category) {
+    // --- RENDER MENU SIMPLE ---
+    function renderSimpleMenus(list, containerId, type) {
         const container = document.getElementById(containerId);
         list.forEach(item => {
-            const id = item.replace(/\s+/g, '') + category; // ID unik
+            const id = item.name.replace(/\s+/g, '') + type;
             const card = document.createElement('div');
             card.className = 'menu-card';
             card.innerHTML = `
-                <div class="menu-name">${item}</div>
+                <div class="menu-header">
+                    <span class="menu-name">${item.name}</span>
+                    <span class="menu-price">${formatRp(item.price)}</span>
+                </div>
                 <div class="form-group" style="margin-top:auto;">
                     <div style="display:flex; gap:5px;">
-                        <input type="number" id="qty_${id}" value="1" min="1" style="width:60px;">
-                        <button class="btn-add" style="flex:1;" onclick="addSimple('${item}', '${id}')">TAMBAH</button>
+                        <input type="number" id="qty_${id}" value="1" min="1" style="width:70px; text-align:center;">
+                        <button class="btn-add" onclick="addSimple('${item.name}', ${item.price}, '${id}')">TAMBAH</button>
                     </div>
                 </div>
             `;
@@ -359,16 +412,28 @@
         });
     }
 
-    // UI LOGIC: Toggle Tampilan Telur
-    window.toggleEggSection = function(id, show) {
-        const el = document.getElementById(`egg_sect_${id}`);
-        el.style.display = show ? 'block' : 'none';
+    // --- LOGIKA HARGA & TAMPILAN ---
+    window.updateChickenPrice = function(id) {
+        // Toggle Egg View
+        const typeEls = document.getElementsByName(`type_${id}`);
+        let isTelur = false;
+        for(let el of typeEls) { if(el.checked && el.value === "Telur") isTelur = true; }
+        
+        document.getElementById(`egg_sect_${id}`).style.display = isTelur ? 'block' : 'none';
+
+        // Calculate Price Display
+        let price = isTelur ? 13000 : 10000;
+        const isBumbu = document.getElementById(`bumbu_${id}`).checked;
+        if(isBumbu) price += 2000;
+
+        document.getElementById(`display_price_${id}`).innerText = formatRp(price);
     }
 
-    // LOGIKA ADD TO CART (AYAM)
+    // --- ADD TO CART FUNCTIONS ---
     window.addChicken = function(name, id) {
-        const typeEls = document.getElementsByName(`type_${id}`);
+        // Get Inputs
         let type = "Biasa";
+        const typeEls = document.getElementsByName(`type_${id}`);
         for(let el of typeEls) { if(el.checked) type = el.value; }
 
         const rice = document.getElementById(`rice_${id}`).value;
@@ -376,80 +441,96 @@
         const isBumbu = document.getElementById(`bumbu_${id}`).checked;
         const qty = parseInt(document.getElementById(`qty_${id}`).value);
 
-        let details = [];
-        
-        // Logic detail text
+        // Price Logic
+        let unitPrice = (type === "Telur") ? 13000 : 10000;
+        if(isBumbu) unitPrice += 2000;
+
+        // Details String
+        let detailsArr = [];
         if(type === "Telur") {
-            const eggStyle = document.getElementById(`egg_style_${id}`).value;
-            details.push(`Telur: ${eggStyle}`);
+            const style = document.getElementById(`egg_style_${id}`).value;
+            detailsArr.push(`Telur: ${style}`);
         } else {
-            details.push("Tanpa Telur");
+            detailsArr.push("Tanpa Telur");
         }
+        detailsArr.push(rice);
+        detailsArr.push(sides);
+        if(isBumbu) detailsArr.push("+ Extra Bumbu");
 
-        details.push(rice);
-        details.push(sides);
-        if(isBumbu) details.push("+ Extra Bumbu");
-
-        // Object Pesanan
-        const orderItem = {
+        addToCartLogic({
             name: name,
-            category: 'main',
-            details: details.join(", "),
+            details: detailsArr.join(", "),
+            price: unitPrice,
             qty: qty
-        };
+        });
 
-        addToCartArray(orderItem);
-        
-        // Reset Qty visual
+        // Reset UI
         document.getElementById(`qty_${id}`).value = 1;
         document.getElementById(`bumbu_${id}`).checked = false;
+        // Reset radio to Biasa
+        typeEls[0].checked = true;
+        updateChickenPrice(id); 
     }
 
-    // LOGIKA ADD TO CART (SIMPLE)
-    window.addSimple = function(name, id) {
+    window.addSimple = function(name, price, id) {
         const qty = parseInt(document.getElementById(`qty_${id}`).value);
-        addToCartArray({
+        addToCartLogic({
             name: name,
-            category: 'simple',
-            details: '-',
+            details: "-",
+            price: price,
             qty: qty
         });
         document.getElementById(`qty_${id}`).value = 1;
     }
 
-    // UPDATE ARRAY & TABEL
-    function addToCartArray(item) {
-        // Cek duplikat persis (nama & detail sama)
-        const existing = cart.find(c => c.name === item.name && c.details === item.details);
+    function addToCartLogic(newItem) {
+        // Check Duplicate
+        const existing = cart.find(c => c.name === newItem.name && c.details === newItem.details && c.price === newItem.price);
         if(existing) {
-            existing.qty += item.qty;
+            existing.qty += newItem.qty;
         } else {
-            cart.push(item);
+            cart.push(newItem);
         }
         renderCart();
     }
 
+    // --- CART RENDER ---
     function renderCart() {
         const tbody = document.querySelector('#cart-table tbody');
-        tbody.innerHTML = '';
+        const tfoot = document.getElementById('cart-footer');
+        const grandTotalEl = document.getElementById('grand-total');
         
+        tbody.innerHTML = '';
+        let total = 0;
+
         if(cart.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; padding:10px;">Keranjang Kosong</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px;">Belum ada pesanan</td></tr>';
+            tfoot.style.display = 'none';
             return;
         }
 
         cart.forEach((item, idx) => {
+            const subtotal = item.price * item.qty;
+            total += subtotal;
+
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td style="text-align:center; font-weight:bold;">${item.qty}x</td>
                 <td>
                     <b>${item.name}</b>
                     ${item.details !== '-' ? `<span class="detail-text">${item.details}</span>` : ''}
+                    <div style="font-size:0.8rem; color:#888;">@ ${formatRp(item.price)}</div>
                 </td>
-                <td><button class="btn-hapus" onclick="hapusItem(${idx})">X</button></td>
+                <td style="text-align:center;">${item.qty}</td>
+                <td>${formatRp(subtotal)}</td>
+                <td style="text-align:center;">
+                    <button class="btn-hapus" onclick="hapusItem(${idx})">X</button>
+                </td>
             `;
             tbody.appendChild(tr);
         });
+
+        grandTotalEl.innerText = formatRp(total);
+        tfoot.style.display = 'table-footer-group';
     }
 
     window.hapusItem = function(idx) {
@@ -457,24 +538,39 @@
         renderCart();
     }
 
-    // EXPORT & MODAL
+    // --- MODAL & EXPORT ---
     window.openModal = function() {
-        if(cart.length === 0) { alert("Pesanan kosong!"); return; }
-        
-        const strukContainer = document.getElementById('struk-items');
-        strukContainer.innerHTML = '';
-        document.getElementById('tgl-struk').innerText = new Date().toLocaleString('id-ID');
+        const nama = document.getElementById('cust_name').value;
+        if(cart.length === 0) { alert("Keranjang masih kosong!"); return; }
+        if(!nama) { alert("Mohon isi Nama Pemesan terlebih dahulu di bagian atas!"); window.scrollTo(0,0); return; }
+
+        // Set Info Header Struk
+        document.getElementById('struk-tgl').innerText = new Date().toLocaleString('id-ID');
+        document.getElementById('struk-nama').innerText = nama;
+        document.getElementById('struk-cabang').innerText = document.getElementById('cust_branch').value;
+        document.getElementById('struk-tipe').innerText = document.getElementById('cust_type').value;
+
+        // Render Item Struk
+        const container = document.getElementById('struk-items');
+        container.innerHTML = '';
+        let total = 0;
 
         cart.forEach(item => {
+            const subtotal = item.price * item.qty;
+            total += subtotal;
             const div = document.createElement('div');
-            div.className = 'receipt-item';
+            div.style.marginBottom = "10px";
             div.innerHTML = `
-                <div><b>${item.qty}x ${item.name}</b></div>
-                ${item.details !== '-' ? `<p>${item.details}</p>` : ''}
+                <div class="struk-item">
+                    <span>${item.qty}x ${item.name}</span>
+                    <span>${formatRp(subtotal)}</span>
+                </div>
+                ${item.details !== '-' ? `<span class="struk-detail">${item.details}</span>` : ''}
             `;
-            strukContainer.appendChild(div);
+            container.appendChild(div);
         });
 
+        document.getElementById('struk-grand-total').innerText = formatRp(total);
         document.getElementById('modal-export').style.display = 'flex';
     }
 
@@ -484,19 +580,20 @@
 
     window.downloadJPG = function() {
         const element = document.getElementById('receipt-area');
-        html2canvas(element, { scale: 2 }).then(canvas => {
+        const nama = document.getElementById('cust_name').value || "Pelanggan";
+        
+        html2canvas(element, { scale: 2, backgroundColor: "#ffffff" }).then(canvas => {
             const link = document.createElement('a');
-            link.download = `Pesanan-${Date.now()}.jpg`;
+            link.download = `Struk-${nama}-${Date.now()}.jpg`;
             link.href = canvas.toDataURL('image/jpeg');
             link.click();
         });
     }
 
-    // INITIALIZE
+    // Init
     renderMainMenus();
     renderSimpleMenus(drinks, 'drink-menu-grid', 'drink');
     renderSimpleMenus(extras, 'extra-menu-grid', 'extra');
-
 </script>
 
 </body>
